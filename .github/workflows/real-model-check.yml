@@ -7,7 +7,7 @@ on:
     paths: ["pyproject.toml", "sonic_lab/**", "notebooks/**", "requirements*.txt", "tools/real_model_check.py", ".github/workflows/real-model-check.yml"]
 jobs:
   colab-like:
-    if: github.repository == 'kehdgus9434/sonic-vibe-coding-lab'   # Fork에서는 실행하지 않음
+    if: github.repository == 'helperlab/mbio_motion_gen_ai'   # Fork에서는 실행하지 않음
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:

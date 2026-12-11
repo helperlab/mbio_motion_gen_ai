@@ -1,12 +1,12 @@
 # 시작하기 — 브라우저만으로
 
-설치할 것은 없습니다. 브라우저(Chrome 권장)와 Google 계정만 있으면 됩니다. 공용 컴퓨터실(Windows)·개인 노트북 모두 같습니다.
+설치할 것은 없습니다. 브라우저, Google 계정, 학생용 GitHub 저장소 읽기 권한을 준비하세요.
 
 ## 1. 노트북 열기
-1. README의 **Open in Colab** 배지 클릭 → Google 로그인
-2. 상단 **"Drive에 사본 저장"** — 내가 채운 빈칸이 내 Drive에 남습니다.
-3. 맨 위 **실습 환경 준비** 셀 실행 (처음 1–2분). 런타임 유형은 **CPU**로 충분합니다.
-4. 위에서부터 차례로 실행하며 `TODO` 셀의 빈칸을 채웁니다.
+1. README의 **Open in Colab** 배지를 클릭하세요. Colab의 GitHub 탭에서 계정을 연결하고 **Include private repos**를 켜면 비공개 노트북을 열 수 있습니다.
+2. 상단 **Drive에 사본 저장**을 선택하세요. 채운 빈칸이 내 Drive에 남습니다.
+3. Colab 왼쪽 **보안 비밀**에 학생용 저장소 읽기 권한이 있는 [GitHub 토큰](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)을 `SONIC_GITHUB_TOKEN`으로 추가하고 **노트북 액세스**를 켜세요.
+4. **실습 환경 준비** 셀부터 위에서 차례로 실행하며 `TODO` 셀의 빈칸을 채우세요. 런타임 유형은 **CPU**로 충분합니다.
 
 런타임이 끊기면(오래 쉬거나 창을 닫으면) 실습 환경 준비 셀부터 다시 실행하세요. Drive 사본에 채운 내용은 남아 있습니다.
 
