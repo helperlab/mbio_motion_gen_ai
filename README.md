@@ -1,5 +1,13 @@
 # SONIC 실습 — 휴머노이드 전신 제어 모델을 Colab에서 해부하고 실험하기
 
+**[새 3일 실습 시작하기 → Colab 링크와 준비 방법](course/README.md)**
+
+공개 보행 자료 6종과 공식 걷기 2종을 선택해 인체 골격 재생, G1 제어, 입력 변형 실험을 진행합니다. 처음 참여하는 교육생은 위 링크를 이용하세요.
+
+---
+
+## 기존 Lab 1–3
+
 [![real-model-check](https://github.com/helperlab/mbio_motion_gen_ai/actions/workflows/real-model-check.yml/badge.svg)](https://github.com/helperlab/mbio_motion_gen_ai/actions/workflows/real-model-check.yml) [![offline-tests](https://github.com/helperlab/mbio_motion_gen_ai/actions/workflows/test.yml/badge.svg)](https://github.com/helperlab/mbio_motion_gen_ai/actions/workflows/test.yml)
 
 NVIDIA **GEAR-SONIC** 공개 모델(사람/로봇 동작 → 64차원 토큰 → Unitree G1 29관절 제어)을 Google Colab에서 실행하며,
