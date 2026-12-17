@@ -10,7 +10,7 @@ from . import reference as ref
 ROOT = Path(__file__).resolve().parents[1]
 GAIT = {p.stem: p for p in sorted((ROOT / "data/gait").glob("*.npz"))}
 BONES = {p.stem: p for p in sorted((ROOT / "data/bones").glob("*.npz"))}
-CHOICES = list(GAIT) + ["walk", "walk_mirror"] + list(BONES)
+CHOICES = list(GAIT) + ["walk", "walk_mirror"]
 
 
 def select(lab, key):

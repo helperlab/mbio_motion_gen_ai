@@ -16,7 +16,7 @@
 
 ## Google Drive에서 시작하기
 
-**2026.12.17 배포판** · 개인 Google 계정과 인터넷 연결을 준비하세요. GitHub 토큰은 필요하지 않습니다. 모든 로봇 제어는 시뮬레이션 안에서만 진행합니다.
+**2026.12.17 추가 동작 지원판** · 개인 Google 계정과 인터넷 연결을 준비하세요. GitHub 토큰은 필요하지 않습니다. 모든 로봇 제어는 시뮬레이션 안에서만 진행합니다.
 
 1. 학생용 `Student_Kit.zip`을 컴퓨터에서 한 번만 풉니다. 안쪽의 **`course.zip`은 압축을 풀지 마세요.** 파일을 이미 공유받았다면 공통 ZIP과 학생용 노트북 세 개를 개인 Drive에 복사해도 됩니다.
 2. [내 드라이브](https://drive.google.com/drive/my-drive) 바로 아래에 **`mbio_motion_gen_ai`** 폴더를 만듭니다. 기존 수업 폴더가 있다면 이름을 변경하고 작성한 노트북은 별도로 보관하세요. 같은 이름의 폴더를 두 개 만들지 마세요.
@@ -33,14 +33,14 @@
 
 4. [Google Colab](https://colab.research.google.com/)에서 **파일 → 노트 열기 → Google Drive**로 이동해 Day1을 엽니다. Python 3 CPU 런타임을 사용합니다.
 5. 첫 코드 셀을 실행하고 파일을 올린 계정의 Drive 연결을 승인하세요. 미리보기 영상이 나오면 두 번째 셀을 실행합니다. 최초 실행 시 GitHub와 Hugging Face에서 약 125 MB를 받아 `mbio_motion_gen_ai/cache`에 저장합니다.
-6. 처음에는 `Group1_P34_original`과 4초를 선택합니다. 위에서부터 순서대로 실행하고 TODO의 `raise NotImplementedError(...)` 줄을 작성한 코드로 교체하세요. 함수 셀과 바로 아래 검사 셀을 실행해 ✓ 표시를 확인합니다. 빈칸이 남아 있으면 전체 실행이 중단됩니다.
+6. ② 셀에서 목록을 만들고 ③ 셀에서 선택을 적용합니다. 처음에는 `Group1_P34_original`과 4초를 선택합니다. 위에서부터 순서대로 실행하고 TODO의 `raise NotImplementedError(...)` 줄을 작성한 코드로 교체하세요. 함수 셀과 바로 아래 검사 셀을 실행해 ✓ 표시를 확인합니다. 빈칸이 남아 있으면 전체 실행이 중단됩니다.
 7. 다음 차시에는 같은 계정으로 해당 노트북을 열고 첫 셀부터 실행합니다. `resume`을 선택하면 이전 모션과 길이를 불러옵니다. 구간을 바꾸려면 모션 이름을 직접 선택하세요.
 
 ### 다음 차시로 이어가기
 
 1. **사람의 움직임을 어떻게 기록할까요?** Group1에서 40 Hz의 41개 자세가 왜 1초인지 설명하세요. 원자료 보정은 한 주기 중 처음 30프레임으로 연습합니다. 마지막 좌표 비교에서는 전체 시퀀스를 50 Hz로 저장합니다. 선택 길이는 영상과 제어에 사용할 구간입니다.
 2. **로봇은 어떤 명령을 받을까요?** `resume`으로 선택을 복원합니다. 전날 파일이 없거나 다른 조건이면 원본에서 준비합니다. 토큰 변화가 큰 시각을 인체 영상에서 찾고, G1 무릎의 목표각과 실제각이 다른 구간을 확인하세요. 2F와 두 사람 비교는 선택 부록입니다.
-3. **끝까지 걸으면 정확한 걸까요?** 전날의 궤적을 재현한 뒤 공식 걷기에서 오류 A~D를 진단합니다. Group에는 기준 G1 관절각이 없어 균형은 선택 보행으로, 관절 오차와 점수는 공식 `walk`로 평가합니다. `selected_stability.csv`의 selected_motion과 `results.csv`의 scored_motion을 확인하세요. 조별 과제는 3E 또는 3F 안내를 따릅니다. 조별 실험을 생략하면 미니 보고서로 이동합니다. 3G와 3H는 선택 부록입니다.
+3. **끝까지 걸으면 정확한 걸까요?** 전날의 궤적을 재현한 뒤 공식 걷기에서 오류 A~D를 진단합니다. Group과 BVH 단독에는 기준 G1 관절각이 없어 균형은 선택 보행으로, 관절 오차와 점수는 공식 `walk`로 평가합니다. `selected_stability.csv`의 selected_motion과 `results.csv`의 scored_motion을 확인하세요. 조별 과제는 3E 또는 3F 안내를 따릅니다. 조별 실험을 생략하면 미니 보고서로 이동합니다. 3G와 3H는 선택 부록입니다.
 
 수업마다 퀴즈 다섯 문항과 수치를 담은 고찰을 작성합니다. 마지막 저장 셀에서 **저장 완료**를 확인하세요. `reflection.json`과 산출물은 `mbio_motion_gen_ai/outputs/선택이름/day1~day3`에 저장합니다. 같은 조건으로 재실행하면 파일을 갱신하므로 비교할 결과는 별도로 복사하세요. 첫 셀에는 신뢰할 수 있는 수업 ZIP만 사용하세요. 모든 제어는 시뮬레이션 전용입니다.
 
@@ -49,7 +49,40 @@
 - course.zip을 못 찾으면 `내 드라이브/mbio_motion_gen_ai/course.zip`의 대소문자와 하위 폴더 중복을 확인합니다.
 - 다운로드가 끊기면 두 번째 셀을 재실행합니다. 체크섬 오류가 있으면 메시지에 표시된 캐시 파일만 지우고 다시 받습니다.
 - 렌더러가 느리면 2초로 줄입니다. OpenGL 초기화 오류가 남으면 런타임을 다시 시작하고 첫 셀부터 실행합니다. 렌더러 생성에 실패하면 골격 선화로 표시합니다.
-- kick 항목이 안 열리면 Group 또는 walk를 선택합니다. 선택 목록은 개인 자료가 있을 때 사용할 항목도 보여 줍니다.
+
+## 선택 실습 · BONES-SEED에서 동작 고르기
+
+**기본 과정은 추가 다운로드 없이 진행합니다.** 처음에는 Group1으로 실습하세요. 원하는 동작을 추가할 때는 아래 순서대로 준비한 뒤 ②부터 실행합니다. 이번 배포본의 노트북과 `course.zip`을 함께 사용하세요.
+
+1. [동작 뷰어](https://seed-viewer.bones.studio/)에서 관심 있는 동작을 찾고 이름과 좌우 반전 표시를 확인하세요. 첫 실험은 서서 시작하는 짧은 동작을 권합니다.
+2. [공식 이용 조건](https://bones.studio/info/seed-license)에서 소속 기관의 이용 자격과 목적, 비공개 저장 환경을 확인하세요. 학술기관·스타트업 요건 또는 별도 허가를 충족한 경우에만 [Hugging Face 공식 페이지](https://huggingface.co/datasets/bones-studio/seed)에 본인 계정으로 로그인하고 접근 조건에 동의하세요. 수강 등록만으로 권한이 생기지 않습니다. 불확실하면 기본 자료를 사용하세요.
+3. 공식 저장소의 **Files**에서 SOMA Uniform 또는 Proportional 중 하나를 선택합니다. 압축 묶음으로 제공되면 컴퓨터에서 풀고 `soma_uniform/bvh/날짜/` 또는 `soma_proportional/bvh/날짜/`에서 원하는 **BVH 한 개**를 찾습니다. 메타데이터의 `move_soma_uniform_path`, `move_soma_proportional_path`도 참고하세요.
+4. 관절 오차까지 평가하려면 `g1/csv/날짜/`에서 **같은 이름**의 CSV를 찾습니다. 메타데이터의 `move_g1_mujoco_path`와 대조하세요. 파일명 끝의 `_M`도 같아야 합니다. 두 파일을 아래처럼 같은 개인 폴더에 올리세요. 예시 이름 대신 원래 파일명을 유지합니다.
+
+```text
+내 드라이브/mbio_motion_gen_ai/
+├── course.zip
+└── custom_motions/
+    └── practice/
+        ├── example.bvh
+        └── example.csv
+```
+
+|준비한 자료|실습 범위|
+|---|---|
+|SOMA BVH 한 개|인체 재생, G1 제어, 균형 비교. 관절 오차와 종합점수 실습은 공식 walk 사용|
+|SOMA BVH + 동명 G1 CSV|위 실습과 선택 동작의 참조 오차, Mode 0 비교, 입력 변형 평가|
+|CSV만 있거나 파일 형식 오류|②에 원인을 표시하고 해당 동작을 목록에서 제외|
+
+선택한 파일 몇 개만 올리세요. 두 파일의 이름이 다르면 BVH 단독으로 처리하며 짝이 없는 CSV는 경고가 표시됩니다. 잘못된 CSV가 있으면 이름과 길이를 확인하거나 CSV를 폴더 밖으로 옮겨 BVH만 사용하세요. 폴더 안의 모든 BVH를 읽습니다. 조별 공유 폴더, 공개 저장소, AI 대화에 원본이나 변환 배열을 올리지 마세요. 보고서에는 허용된 요약 수치만 사용하세요.
+
+**변환 범위**  SOMA 전용 계층과 cm 단위, Y축 위쪽을 가정합니다. 1초 이상인 BVH가 필요합니다. CSV를 함께 쓸 때 두 자료는 120 Hz이고 프레임 수가 같아야 합니다. CSV 루트는 cm와 xyz 순서의 도로 해석합니다. 첫 프레임을 맞춘 뒤 같은 시각끼리 비교합니다. 같은 이름과 길이만으로 동기화나 좌표계가 보장되지는 않으므로 영상을 확인하세요.
+
+**세 차시 연결**  ②에서 목록을 확인하고 ③에서 적용하세요. 목록이 표시되지 않으면 표에 있는 번호를 ③에 입력할 수 있습니다. 다음 차시에는 `resume`과 번호 `-1`을 사용하세요. 파일 이름, 위치, 내용이 달라지면 다른 동작으로 인식합니다.
+
+- 1일차 1F에서 24관절 대응표와 50 Hz 변환 결과를 확인합니다.
+- 2일차에는 같은 파일을 불러와 공식 보행과 함께 G1 영상으로 재현합니다.
+- 3일차에는 `custom_vs_walk.csv`에서 완주율과 최저 골반 높이를 비교합니다. G1 참조가 없으면 개인 동작의 RMSE는 비워 두고 후속 점수 실험은 공식 걷기로 진행합니다.
 
 ## 출처와 데이터 선택
 
@@ -63,6 +96,5 @@
 
 **공식 걷기** · [GEAR-SONIC 샘플](https://huggingface.co/nvidia/GEAR-SONIC/tree/6733128a3d8a523b1418b06bca3cdf61c8b0987f/sample_data)의 walk_forward_amateur_001__A001과 좌우 반전본입니다. [공식 모델](https://huggingface.co/nvidia/GEAR-SONIC)과 [G1 실행 코드](https://github.com/NVlabs/GR00T-WholeBodyControl)는 고정 리비전에서 자동으로 받습니다.
 
-**개인용 추가 모션** · [BONES-SEED](https://huggingface.co/datasets/bones-studio/seed)에서 선택한 kick_trash 계열 6쌍은 개인용 bones_private.zip이 있을 때만 활성화됩니다. 사용 권한이 있는 본인의 Drive에서 course.zip 옆에 두세요. 원본을 수강생에게 재배포하지 마세요. [이용 조건](https://huggingface.co/datasets/bones-studio/seed/blob/main/LICENSE.md)을 확인하세요. SMPL은 50 Hz, G1 CSV는 120 Hz로 처리했습니다. 루트 위치는 cm, 회전은 xyz 순서의 도 단위로 해석하며 동명 파일 시작점을 맞춥니다. 공식 샘플과 달리 이 추가 자료의 좌표 규약과 시간 동기화는 독립 기준으로 모두 검증되지 않았습니다.
 
 Training data includes [Motion Data by Bones Studio](https://bones.studio/). Use of the underlying dataset is subject to the BONES Motion Capture Dataset License Agreement.

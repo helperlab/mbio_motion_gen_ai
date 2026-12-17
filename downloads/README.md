@@ -8,3 +8,7 @@
 - [Day1 · Day1_Human_Encoder.ipynb](notebooks/student/Day1_Human_Encoder.ipynb)
 - [Day2 · Day2_G1_Closed_Loop.ipynb](notebooks/student/Day2_G1_Closed_Loop.ipynb)
 - [Day3 · Day3_Ablation.ipynb](notebooks/student/Day3_Ablation.ipynb)
+
+## 선택 실습
+
+[동작 준비 및 이용 조건](../README.md#선택-실습--bones-seed에서-동작-고르기)을 확인하세요. 개인 Drive의 `mbio_motion_gen_ai/custom_motions/`에 SOMA BVH와 선택 사항인 동명 G1 CSV를 두고 ②에서 목록을 새로 만드세요. 추가 파일 없이도 기본 과정 전체를 진행할 수 있습니다.

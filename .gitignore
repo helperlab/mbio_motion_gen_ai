@@ -7,3 +7,8 @@ outputs/
 .cache/
 build/
 *.egg-info/
+
+# Local, licensed motion inputs
+custom_motions/
+*.bvh
+bones_private.zip

@@ -134,7 +134,7 @@ a_mj = a_il[isaaclab_to_mujoco]     # IsaacLab 순서 벡터 → MuJoCo 순서
   - `R_robot`: 현재 MuJoCo 기저 회전(매 스텝 갱신)
   - `A = Rz(yaw(R_robot(0)) − yaw(R_root(0)))`: 시작 시 한 번 계산하는 헤딩 정렬
   - `R_root`: 모드 2는 인체 루트, 모드 0은 G1 참조 루트
-- 손목 6관절: 공식 샘플은 G1 참조 관절각의 IsaacLab 23–28번, 그 외 데이터는 0(검증되지 않은 대체값).
+- 손목 6관절: 공식 샘플은 G1 참조 관절각의 IsaacLab 23–28번, SOMA와 짝이 있는 G1 CSV는 같은 6개 관절을 사용합니다. 참조가 없으면 0을 넣습니다.
 
 ## 4. Decoder 입력 (994) — 블록(항목) 우선, 각 블록 안은 **오래된 → 최신**
 
