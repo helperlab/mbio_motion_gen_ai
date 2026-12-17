@@ -3,3 +3,4 @@ onnxruntime>=1.23.2,<2
 mujoco==3.6.0
 imageio-ffmpeg==0.6.0
 PyOpenGL>=3.1
+ipywidgets>=7.7,<9

@@ -10,4 +10,4 @@
 
 ## 선택 실습
 
-[동작 준비 및 이용 조건](../README.md#선택-실습--bones-seed에서-동작-고르기)을 확인하세요. 개인 Drive의 `mbio_motion_gen_ai/custom_motions/`에 SOMA BVH와 선택 사항인 동명 G1 CSV를 두고 ②에서 목록을 새로 만드세요. 추가 파일 없이도 기본 과정 전체를 진행할 수 있습니다.
+[동작 준비 및 이용 조건](../README.md#선택-실습--bones-seed에서-동작-고르기)을 확인하세요. 개인 Drive의 `mbio_motion_gen_ai/custom_motions/`에 SOMA BVH와 선택 사항인 동명 G1 CSV를 두고 ②를 실행하고 드롭다운에서 파일을 고른 뒤 ③을 실행하세요. 추가 파일 없이도 기본 과정 전체를 진행할 수 있습니다.
