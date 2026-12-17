@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["pyproject.toml", "sonic_lab/**", "notebooks/**", "requirements*.txt", "tools/real_model_check.py", ".github/workflows/real-model-check.yml"]
+    paths: ["pyproject.toml", "course/**", "downloads/**", "requirements*.txt", "tools/real_model_check.py", ".github/workflows/real-model-check.yml"]
 jobs:
   colab-like:
     if: github.repository == 'helperlab/mbio_motion_gen_ai'   # Fork에서는 실행하지 않음

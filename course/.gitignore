@@ -3,3 +3,5 @@
 selection.json
 cache/
 data/bones/
+
+!data/gait_source.npz

@@ -1,13 +1,11 @@
 # 입출력 계약서 — SONIC Encoder/Decoder × G1 × MuJoCo
 
-> AI가 짠 코드가 맞는지 판단하는 **유일한 기준**입니다. 바이브 코딩 도구에 이 문서를 통째로 컨텍스트로 넣으세요.
-> 이 표에 없는 규칙은 "모른다"가 정답이며, AI가 지어낸 규칙은 공식 문서·코드로 확인하기 전까지 믿지 않습니다.
+[3일 실습 안내](../README.md) · 2일차의 Encoder 입력, 관절 순서, 이력 조립을 검산할 때 참고하세요.
 
 근거(고정 리비전):
 [`observation_config.yaml`](https://huggingface.co/nvidia/GEAR-SONIC/blob/6733128a3d8a523b1418b06bca3cdf61c8b0987f/observation_config.yaml) ·
 [`policy_parameters.hpp`](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/4f5e118ae82e0448f2b2f441024d59fe74e0a4d9/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp) ·
-[관측값 레퍼런스](https://nvlabs.github.io/GR00T-WholeBodyControl/references/observation_config.html) ·
-`AI인력양성사업 교육자료` 05·06·07번 노트북(실제 디버깅 기록)
+[관측값 레퍼런스](https://nvlabs.github.io/GR00T-WholeBodyControl/references/observation_config.html)
 
 ---
 
@@ -162,11 +160,11 @@ tau = clip(tau, actuator_ctrlrange)                                # scene_43dof
 ```
 
 `default`, `scale(g1_action_scale)`, `kp(kps)`, `kd(kds)`는 모두 `policy_parameters.hpp`(MuJoCo 순서)에서 읽습니다.
-MuJoCo Menagerie의 위치 액추에이터 모델을 쓰면 이 계약이 깨집니다(07번 노트북에서 교체한 이유).
+MuJoCo Menagerie의 위치 액추에이터 모델을 쓰면 이 계약이 깨집니다.
 
 ## 6. 알려진 한계 (결과를 해석할 때 반드시 고려)
 
 - 이 실습의 물리 루프는 공식 C++/TensorRT 배포 스택이 아니라 Python 재구현입니다. 완주 = "지정 구간을 넘어지지 않고 실행"이며 **동작 품질 검증이 아닙니다**.
-- 이 저장소 코드의 실제 모델 결과(GitHub Actions `real-model-check`, 원본 07번 노트북의 Colab 기록과 동일): 공식 샘플 모드 0·모드 2는 2002/2002 프레임 완주(참조 대비 관절 RMSE 각각 약 5.1°·6.1°), 정책 없는 참조 PD 재생은 55프레임에서 넘어짐.
+- 기본 실험은 공식 걷기에서 준비 구간을 건너뛰고 4초 동안 200스텝을 요청합니다. 조기 종료한 실험은 실행 길이와 종료 원인도 함께 비교하세요.
 - OpenSim 계열 데이터를 SMPL24로 바꾸는 `load_opensim_npz`는 규칙 기반 **근사**입니다(정식 SMPL 피팅 아님, 손목 각도 0).
 - 어떤 출력도 실물 로봇에 보내지 않습니다.

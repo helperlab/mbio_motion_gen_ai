@@ -1,32 +1,25 @@
-# 시작하기 — 브라우저만으로
+# Google Drive 실행 안내
 
-설치할 것은 없습니다. 브라우저, Google 계정, 학생용 GitHub 저장소 읽기 권한을 준비하세요.
+[학생용 ZIP과 차시별 실습](../README.md)
 
-## 1. 노트북 열기
-1. README의 **Open in Colab** 배지를 클릭하세요. Colab의 GitHub 탭에서 계정을 연결하고 **Include private repos**를 켜면 비공개 노트북을 열 수 있습니다.
-2. 상단 **Drive에 사본 저장**을 선택하세요. 채운 빈칸이 내 Drive에 남습니다.
-3. Colab 왼쪽 **보안 비밀**에 학생용 저장소 읽기 권한이 있는 [GitHub 토큰](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)을 `SONIC_GITHUB_TOKEN`으로 추가하고 **노트북 액세스**를 켜세요.
-4. **실습 환경 준비** 셀부터 위에서 차례로 실행하며 `TODO` 셀의 빈칸을 채우세요. 런타임 유형은 **CPU**로 충분합니다.
+## Google Drive에서 시작하기
 
-런타임이 끊기면(오래 쉬거나 창을 닫으면) 실습 환경 준비 셀부터 다시 실행하세요. Drive 사본에 채운 내용은 남아 있습니다.
+**2026.12.17 배포판** · 개인 Google 계정과 인터넷 연결을 준비하세요. GitHub 토큰은 필요하지 않습니다. 모든 로봇 제어는 시뮬레이션 안에서만 진행합니다.
 
-## 2. 빈칸 채우기 규칙
-- `########### Answer #############` 사이의 `None` 또는 `_____`만 바꿉니다.
-- 채우지 않고 실행하면 `AssertionError: TODO …` 또는 `NameError: name '_____' is not defined`가 납니다. 정상입니다.
-- 채운 뒤 셀 아래의 ✅/❌를 확인합니다. ❌이면 함께 나오는 메시지(어느 블록이 어떻게 다른지)를 읽고 다시 채웁니다.
-- 막히면 [`01_contract.md`](01_contract.md)의 해당 절(관절 순서표, 쿼터니언 규칙, 블록 구성)을 보세요.
+1. 학생용 `Student_Kit.zip`을 컴퓨터에서 한 번만 풉니다. 안쪽의 **`course.zip`은 압축을 풀지 마세요.** 파일을 이미 공유받았다면 공통 ZIP과 학생용 노트북 세 개를 개인 Drive에 복사해도 됩니다.
+2. [내 드라이브](https://drive.google.com/drive/my-drive) 바로 아래에 **`mbio_motion_gen_ai`** 폴더를 만듭니다. 기존 수업 폴더가 있다면 이름을 변경하고 작성한 노트북은 별도로 보관하세요. 같은 이름의 폴더를 두 개 만들지 마세요.
+3. 이 폴더에 `course.zip`과 `notebooks/student` 안의 노트북 세 개를 올립니다. **공통 ZIP의 위치**가 중요합니다. 노트북은 하위 폴더에서 열어도 됩니다.
 
-## 3. AI 도구 활용 (선택)
-ChatGPT·Claude·Gemini 웹이나 Colab의 Gemini(화면 아래 ✦ 버튼)에 **빈칸이 있는 셀 하나**와 계약서의 해당 절을 함께 주고 물어보면 됩니다.
-예: "이 셀의 TODO 3 빈칸에 들어갈 인덱스가 왜 [1, 2, 3, 0]인지 설명해 줘."
-정답만 받아 적기보다 **왜 그 값인지** 묻는 것이 해석 질문에 답하는 데 도움이 됩니다.
-
-## 4. 공용 PC 주의
-Chrome 게스트 창이나 시크릿 창을 쓰고, 수업이 끝나면 Google(과 AI 서비스)에서 로그아웃하세요.
-
-## 부록. 로컬 실행 (선택, Linux/macOS)
-```bash
-conda env create -f environment.yml && conda activate sonic-lab
-jupyter lab          # notebooks/ 실행. CPU만 사용
+```text
+내 드라이브/
+└── mbio_motion_gen_ai/
+    ├── course.zip
+    ├── Day1_Human_Encoder.ipynb
+    ├── Day2_G1_Closed_Loop.ipynb
+    └── Day3_Ablation.ipynb
 ```
-G1 영상은 MuJoCo로 렌더링합니다. Linux CPU 환경에서는 `libosmesa6`, GPU 환경에서는 EGL을 사용할 수 있습니다.
+
+4. [Google Colab](https://colab.research.google.com/)에서 **파일 → 노트 열기 → Google Drive**로 이동해 Day1을 엽니다. Python 3 CPU 런타임을 사용합니다.
+5. 첫 코드 셀을 실행하고 파일을 올린 계정의 Drive 연결을 승인하세요. 미리보기 영상이 나오면 두 번째 셀을 실행합니다. 최초 실행 시 GitHub와 Hugging Face에서 약 125 MB를 받아 `mbio_motion_gen_ai/cache`에 저장합니다.
+6. 처음에는 `Group1_P34_original`과 4초를 선택합니다. 위에서부터 순서대로 실행하고 TODO의 `raise NotImplementedError(...)` 줄을 작성한 코드로 교체하세요. 함수 셀과 바로 아래 검사 셀을 실행해 ✓ 표시를 확인합니다. 빈칸이 남아 있으면 전체 실행이 중단됩니다.
+7. 다음 차시에는 같은 계정으로 해당 노트북을 열고 첫 셀부터 실행합니다. `resume`을 선택하면 이전 모션과 길이를 불러옵니다. 구간을 바꾸려면 모션 이름을 직접 선택하세요.
